@@ -1,70 +1,67 @@
 var slides = [
-    {
-        images: "img/img_test.jpg",
-        titre: "Atelier d’art et modelage terre",
-        description: "Decouvrez l'art du modelage de la terre, il y'a peut etre un artiste en vous...",
-        lien: "details.html?id=Art-%26-modelage-terre",
-    },
-    {
-        images: "img/img_test.jpg",
-        titre: "Peinture",
-        description: "Apprenez les bases de la peinture et jouer avec les couleurs..",
-        lien: "details.html?id=Peinture-aquarelle",
-    }
+	{
+		images: "img/Art-et-modelage-terre.jpg",
+		alt: "Atelier de modelage de la terre",
+		titre: "art et modelage de la terre",
+		description: "Decouvrez l'art du modelage de la terre, il y'a peut etre un artiste en vous",
+	},
+	{
+		images: "img/peinture-aquarelle.jpg",
+		alt: "Atelier de peinture à l'aquarelle",
+		titre: "Peinture",
+		description: "Apprenez les bases de la peinture et jouer avec les couleurs..",
+	}
 ];
 
-var images = document.getElementById( "slide-image" );
-var texte = document.getElementById( "slide-texte" );
-var titre = document.getElementById( "slide-titre" );
-var lien = document.getElementById( "slide-lien" );
-var description = document.getElementById( "slide-description" );
-var boutonPrecedent = document.getElementById( "btn-prec" );
-var boutonSuivant = document.getElementById( "btn-suiv" );
+var images = document.getElementById("slide-image");
+var texte = document.getElementById("slide-texte");
+var titre = document.getElementById("slide-titre");
+var description = document.getElementById("slide-description");
+var boutonPrecedent = document.getElementById("btn-prec");
+var boutonSuivant = document.getElementById("btn-suiv");
 
 var position = 0;
 var minuteur;
 
-function remplirS() {
-    images.src = slides[ position ].images;
-    titre.textContent = slides[ position ].titre;
-    description.textContent = slides[ position ].description;
-    lien.href = slides[ position ].lien;
-}
+function afficherSlide(numero) {
+	position = numero;
 
-function afficherSlide( numero ) {
-    position = numero;
+	images.classList.add("cache");
+	texte.classList.add("cache");
 
-    images.classList.add( "cache" );
-    texte.classList.add( "cache" );
+	setTimeout(function () {
+		images.src = slides[position].images;
+		images.alt = slides[position].alt;
+		titre.textContent = slides[position].titre;
+		description.textContent = slides[position].description;
 
-    setTimeout( function () {
-        remplirS();
-        images.classList.remove( "cache" );
-        texte.classList.remove( "cache" );
-    }, 400 );
+		// On les rend de nouveau visibles
+		images.classList.remove("cache");
+		texte.classList.remove("cache");
+	}, 400);
 }
 
 function slideSuivante() {
-    afficherSlide( ( position + 1 ) % slides.length );
+	afficherSlide((position + 1) % slides.length);
 }
 
 function slidePrecedente() {
-    afficherSlide( ( position - 1 + slides.length ) % slides.length );
+	afficherSlide((position - 1 + slides.length) % slides.length);
 }
 
 function demarrerMinuteur() {
-    clearInterval( minuteur );
-    minuteur = setInterval( slideSuivante, 4000 );
+	clearInterval(minuteur);
+	minuteur = setInterval(slideSuivante, 4000);
 }
 
-boutonSuivant.addEventListener( "click", function () {
-    slideSuivante();
-    demarrerMinuteur();
-} );
+boutonSuivant.addEventListener("click", function () {
+	slideSuivante();
+	demarrerMinuteur();
+});
 
-boutonPrecedent.addEventListener( "click", function () {
-    slidePrecedente();
-    demarrerMinuteur();
-} );
-remplirS();
+boutonPrecedent.addEventListener("click", function () {
+	slidePrecedente();
+	demarrerMinuteur();
+});
+
 demarrerMinuteur();
