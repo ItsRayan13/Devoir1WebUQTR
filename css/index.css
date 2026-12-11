@@ -162,6 +162,51 @@ body.home-page .btn {
 	padding: 28px 20px 36px;
 }
 
+.activity-form-page {
+	max-width: 560px;
+	margin: 0 auto;
+	padding: 28px 20px 50px;
+}
+
+.activity-form-page h2 {
+	margin: 0 0 18px;
+	font-size: 20px;
+}
+
+.activity-form-page .activity-form {
+	gap: 5px;
+}
+
+.activity-form-page .activity-form label {
+	font-size: 14px;
+}
+
+.activity-form-page .activity-form input,
+.activity-form-page .activity-form textarea,
+.activity-form-page .activity-form select {
+	font-size: 14px;
+}
+
+.field-error {
+	margin: 0;
+	color: #b42318;
+	font-size: 13px;
+}
+
+.field-help {
+	margin: 0;
+	color: #55516d;
+	font-size: 12px;
+}
+
+.success-message {
+	padding: 10px 14px;
+	border: 1px solid #a6e3c1;
+	border-radius: 6px;
+	background: #effaf3;
+	color: #176b3a;
+}
+
 .activities-header {
 	display: flex;
 	align-items: center;

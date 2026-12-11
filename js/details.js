@@ -83,7 +83,7 @@ if ( activity ) {
 	registerButton.type = "button";
 
 	backLink.textContent = "Retour aux activités";
-	backLink.href = "activites.html";
+	backLink.href = "activites.php";
 	backLink.className = "activity-link";
 
 	details.innerHTML = "";
