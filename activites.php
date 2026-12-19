@@ -30,6 +30,7 @@ $activites = mysqli_fetch_all($resultat, MYSQLI_ASSOC);
 				<nav class="nav" id="home-nav">
 					<a href="index.html">Accueil</a>
 					<a href="activites.php" class="nav-active">Activités</a>
+					<a href="ajouter.php">Ajouter</a>
 					<a href="inscriptions.html">Inscriptions</a>
 				</nav>
 			</div>
@@ -78,6 +79,7 @@ $activites = mysqli_fetch_all($resultat, MYSQLI_ASSOC);
 				<nav class="footer-nav">
 					<a href="index.html">Accueil</a>
 					<a href="activites.php">Activités</a>
+					<a href="ajouter.php">Ajouter</a>
 					<a href="inscriptions.html">Inscriptions</a>
 				</nav>
 			</div>
