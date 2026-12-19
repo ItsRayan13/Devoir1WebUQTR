@@ -1,0 +1,70 @@
+ul {
+	list-style-type: none;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+    display: flex;
+    flex-direction: row;
+    justify-content: end;
+}
+
+ul li {
+	float: left;
+}
+
+.activity-details {
+	max-width: 520px;
+	margin: 0 auto;
+	padding: 35px 20px 50px;
+	text-align: center;
+}
+
+.activity-details img {
+	display: block;
+	width: min(100%, 400px);
+	aspect-ratio: 1 / 1;
+	margin: 0 auto 25px;
+	object-fit: cover;
+	border-radius: 12px;
+}
+
+.activity-details h2 {
+	margin: 0 0 15px;
+	font-size: 22px;
+}
+
+.activity-details p {
+	margin: 12px 0;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.activity-details p:nth-of-type(2) {
+	color: #55516d;
+}
+
+.activity-details .activity-link {
+	margin-top: 15px;
+}
+
+.registrations-main {
+	max-width: 700px;
+	margin: 0 auto;
+	padding: 30px 20px 60px;
+}
+
+.registrations-main h2 {
+	text-align: center;
+	padding: 14px 16px;
+	text-decoration: none;
+}
+
+a {
+	color: black;
+	text-decoration: underline;
+}
+
+li:hover{
+    background-color: gray;
+    text-decoration: underline;
+}
