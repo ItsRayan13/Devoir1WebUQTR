@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/includes/db.php';
 
-$categories = ['Conférence', 'Atelier', 'Sport', 'Culture'];
+$categories = ['Arts et artisanat', 'Arts visuels', 'Autre'];
 $values = [
 	'titre' => '',
 	'categorie' => '',
@@ -52,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 		if (basename($imageFile) !== $imageFile || !is_file($imageLocation)) {
 			$errors['image'] = 'Indiquez le nom d’un fichier existant dans le dossier img/.';
 		} else {
-			$imagePath = 'img/' . $imageFile;
+			$imagePath = $imageFile;
 		}
 	}
 
