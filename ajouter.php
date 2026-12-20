@@ -89,40 +89,108 @@ $escape = static fn(string $value): string => htmlspecialchars($value, ENT_QUOTE
 	<head>
 		<meta charset="UTF-8">
 		<title>Ajouter une activité</title>
+		<link rel="stylesheet" href="css/index.css?v=2">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
 	</head>
 	<body>
-		<h1>Ajouter une activité</h1>
-		<form method="POST">
-			<label>Titre<br><input type="text" name="titre" maxlength="100" value="<?= $escape($values['titre']) ?>" required></label>
-			<?php if (isset($errors['titre'])): ?><p><?= $escape($errors['titre']) ?></p><?php endif; ?>
+		<header class="site-header">
+			<div>
+				<h1>Gestion d’Activité Communautaire</h1>
+				<button
+					class="nav-toggle"
+					type="button"
+					aria-label="Ouvrir le menu"
+					aria-expanded="false"
+					aria-controls="home-nav"
+				>
+					<span></span>
+					<span></span>
+					<span></span>
+				</button>
+				<nav class="nav" id="home-nav">
+					<a href="index.html">Accueil</a>
+					<a href="activites.php">Activités</a>
+					<a href="ajouter.php" class="nav-active">Ajouter</a>
+					<a href="inscriptions.html">Inscriptions</a>
+				</nav>
+			</div>
+		</header>
 
-			<label>Catégorie<br>
-				<select name="categorie" required>
-					<option value="">Choisir une catégorie</option>
-					<?php foreach ($categories as $categorie): ?>
-						<option value="<?= $escape($categorie) ?>" <?= $values['categorie'] === $categorie ? 'selected' : '' ?>><?= $escape($categorie) ?></option>
-					<?php endforeach; ?>
-				</select>
-			</label>
-			<?php if (isset($errors['categorie'])): ?><p><?= $escape($errors['categorie']) ?></p><?php endif; ?>
+		<main class="activity-form-page">
+			<section class="activity-form-card">
+				<div class="form-heading">
+					<h2>Ajouter une activité</h2>
+				</div>
 
-			<label>Date et heure<br><input type="datetime-local" name="date_heure" value="<?= $escape($values['date_heure']) ?>" required></label>
-			<?php if (isset($errors['date_heure'])): ?><p><?= $escape($errors['date_heure']) ?></p><?php endif; ?>
+				<form method="POST" class="activity-form add-activity-form">
+					<div class="form-field">
+						<label for="titre">Titre</label>
+						<input id="titre" type="text" name="titre" maxlength="100" value="<?= $escape($values['titre']) ?>" required>
+						<?php if (isset($errors['titre'])): ?><p class="field-error"><?= $escape($errors['titre']) ?></p><?php endif; ?>
+					</div>
 
-			<label>Lieu<br><input type="text" name="lieu" maxlength="100" value="<?= $escape($values['lieu']) ?>" required></label>
-			<?php if (isset($errors['lieu'])): ?><p><?= $escape($errors['lieu']) ?></p><?php endif; ?>
+					<div class="form-field">
+						<label for="categorie">Catégorie</label>
+						<select id="categorie" name="categorie" required>
+							<option value="">Choisir une catégorie</option>
+							<?php foreach ($categories as $categorie): ?>
+								<option value="<?= $escape($categorie) ?>" <?= $values['categorie'] === $categorie ? 'selected' : '' ?>><?= $escape($categorie) ?></option>
+							<?php endforeach; ?>
+						</select>
+						<?php if (isset($errors['categorie'])): ?><p class="field-error"><?= $escape($errors['categorie']) ?></p><?php endif; ?>
+					</div>
 
-			<label>Image (facultatif)<br><input type="text" name="image" maxlength="255" value="<?= $escape($values['image']) ?>" placeholder="ex. peinture-aquarelle.jpg"></label>
-			<?php if (isset($errors['image'])): ?><p><?= $escape($errors['image']) ?></p><?php endif; ?>
+					<div class="form-field">
+						<label for="date_heure">Date et heure</label>
+						<input id="date_heure" type="datetime-local" name="date_heure" value="<?= $escape($values['date_heure']) ?>" required>
+						<?php if (isset($errors['date_heure'])): ?><p class="field-error"><?= $escape($errors['date_heure']) ?></p><?php endif; ?>
+					</div>
 
-			<label>Description<br><textarea name="description" rows="5" required><?= $escape($values['description']) ?></textarea></label>
-			<?php if (isset($errors['description'])): ?><p><?= $escape($errors['description']) ?></p><?php endif; ?>
+					<div class="form-field">
+						<label for="lieu">Lieu</label>
+						<input id="lieu" type="text" name="lieu" maxlength="100" value="<?= $escape($values['lieu']) ?>" required>
+						<?php if (isset($errors['lieu'])): ?><p class="field-error"><?= $escape($errors['lieu']) ?></p><?php endif; ?>
+					</div>
 
-			<label>Nombre de places<br><input type="number" name="places" min="1" step="1" value="<?= $escape($values['places']) ?>" required></label>
-			<?php if (isset($errors['places'])): ?><p><?= $escape($errors['places']) ?></p><?php endif; ?>
+					<div class="form-field">
+						<label for="image">Image <span>(facultatif)</span></label>
+						<input id="image" type="text" name="image" maxlength="255" value="<?= $escape($values['image']) ?>" placeholder="ex. peinture-aquarelle.jpg">
+						<p class="field-help">Nom d’un fichier déjà placé dans le dossier img/.</p>
+						<?php if (isset($errors['image'])): ?><p class="field-error"><?= $escape($errors['image']) ?></p><?php endif; ?>
+					</div>
 
-			<br><button type="submit">Ajouter</button>
-		</form>
-		<p><a href="activites.php">Retour aux activités</a></p>
+					<div class="form-field">
+						<label for="places">Nombre de places</label>
+						<input id="places" type="number" name="places" min="1" step="1" value="<?= $escape($values['places']) ?>" required>
+						<?php if (isset($errors['places'])): ?><p class="field-error"><?= $escape($errors['places']) ?></p><?php endif; ?>
+					</div>
+
+					<div class="form-field form-field-full">
+						<label for="description">Description</label>
+						<textarea id="description" name="description" rows="5" required><?= $escape($values['description']) ?></textarea>
+						<?php if (isset($errors['description'])): ?><p class="field-error"><?= $escape($errors['description']) ?></p><?php endif; ?>
+					</div>
+
+					<div class="form-actions form-field-full">
+						<a class="form-cancel" href="activites.php">Retour aux activités</a>
+						<button class="save-button" type="submit">Ajouter l’activité</button>
+					</div>
+				</form>
+			</section>
+		</main>
+
+		<footer class="footer">
+			<div class="footer-i">
+				<span class="footer-titre">GAC</span>
+				<nav class="footer-nav">
+					<a href="index.html">Accueil</a>
+					<a href="activites.php">Activités</a>
+					<a href="ajouter.php">Ajouter</a>
+					<a href="inscriptions.html">Inscriptions</a>
+				</nav>
+			</div>
+		</footer>
+
+		<script src="js/menu.js"></script>
 	</body>
 </html>
