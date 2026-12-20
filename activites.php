@@ -1,9 +1,8 @@
 <?php
-require_once __DIR__ . '/includes/config.php';
+require_once __DIR__ . '/includes/db.php';
 
-$activites = $pdo
-	->query('SELECT id, titre, categorie, date_heure, lieu, image, description, places FROM activite ORDER BY date_heure')
-	->fetchAll();
+$resultat = mysqli_query($cnx, 'SELECT id, titre, categorie, date_heure, lieu, image, description, places FROM activite ORDER BY date_heure');
+$activites = mysqli_fetch_all($resultat, MYSQLI_ASSOC);
 ?>
 <!doctype html>
 <html lang="fr">
@@ -31,6 +30,7 @@ $activites = $pdo
 				<nav class="nav" id="home-nav">
 					<a href="index.html">Accueil</a>
 					<a href="activites.php" class="nav-active">Activités</a>
+					<a href="ajouter.php">Ajouter</a>
 					<a href="inscriptions.html">Inscriptions</a>
 				</nav>
 			</div>
@@ -57,7 +57,7 @@ $activites = $pdo
 						<article class="activity-card">
 							<?php if ($activite['image'] !== ''): ?>
 								<img
-									src="<?= htmlspecialchars($activite['image'], ENT_QUOTES, 'UTF-8') ?>"
+									src="img/<?= htmlspecialchars($activite['image'], ENT_QUOTES, 'UTF-8') ?>"
 									alt="<?= htmlspecialchars($activite['titre'], ENT_QUOTES, 'UTF-8') ?>"
 								/>
 							<?php endif; ?>
@@ -79,6 +79,7 @@ $activites = $pdo
 				<nav class="footer-nav">
 					<a href="index.html">Accueil</a>
 					<a href="activites.php">Activités</a>
+					<a href="ajouter.php">Ajouter</a>
 					<a href="inscriptions.html">Inscriptions</a>
 				</nav>
 			</div>
